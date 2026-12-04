@@ -1,26 +1,56 @@
-Inspect my entire SomaliLingua codebase and database schema, then help me prepare this repository for open-source release and future AI/NLP/speech model training.
+# SomaliLingua
 
-Please complete the following tasks step-by-step:
+**An open-source Somali language learning platform and human-verified speech & text dataset for low-resource AI and NLP development.**
 
-1. **Audit & Clean Up:**
-   - Scan all PHP, SQL, JS, and HTML files for any hardcoded passwords, private API keys, or sensitive local paths. Replace any exposed database credentials in `config/db.php` with safe placeholder values and add a `config/db.example.php` file plus a `.gitignore` so real credentials are never committed.
+---
 
-2. **Add an OSI-Approved License:**
-   - Create a standard `LICENSE` file in the root directory using the MIT License (Copyright 2026 Mohamednoor Dhuh).
+## Overview
 
-3. **Build an AI-Ready Dataset Export Script (`scripts/export_ai_dataset.py` or `scripts/export_ai_dataset.php`):**
-   - Inspect my existing database tables (alphabet, lessons, dictionary, quizzes) and `assets/audio/` files.
-   - Write a clean script that exports the verified data into an `exports/` folder in ML-ready formats:
-     - `exports/somali_english_lexicon.jsonl`: Structured Somali–English word pairs, definitions, categories, and grammatical context for NLP/LLM fine-tuning.
-     - `exports/somali_speech_manifest.jsonl`: Audio file paths mapped to exact Somali text transcripts and phonetic orthography for ASR (speech-to-text) and TTS (text-to-speech) training.
-     - `exports/curriculum_qa.jsonl`: Structured instruction/question-answer pairs generated from the 13 lessons and quiz modules.
-   - Run the export script (or generate sample output if the local DB isn't running) and verify the JSONL formatting is valid.
+Digital learning tools and high-quality training datasets for low-resource languages like Somali are scarce, fragmented, or locked behind closed platforms. **SomaliLingua** solves two problems in one open-source repository:
 
-4. **Generate a Comprehensive `README.md`:**
-   - Write a clear, professional GitHub `README.md` tailored to my actual folder structure that highlights:
-     - SomaliLingua as both an interactive Somali language learning platform (26-letter alphabet explorer with native audio, 13 progressive lessons, bilingual dictionary, automated quizzes) and an open-source, human-verified Somali text & native audio dataset for low-resource AI/NLP/speech research.
-     - Exact local setup instructions (PHP, MySQL, database import).
-     - How researchers and developers can run the dataset export script and use the JSONL manifests.
-     - Contribution guidelines and MIT License details.
+1. **Interactive Language Education:** A fast, mobile-friendly web application built with PHP and MySQL that helps beginners, students, and diaspora learners master Somali reading, listening, and vocabulary.
+2. **AI-Ready Somali Data Corpus:** A clean, normalized relational database and verified native audio collection structured to support future Automatic Speech Recognition (ASR), Text-to-Speech (TTS), and Natural Language Processing (NLP) model fine-tuning.
 
-Show me a summary of every file you created or modified when finished.
+---
+
+## Key Features
+
+### Web Learning Platform
+- **26-Letter Somali Alphabet Explorer:** Interactive character cards paired with native audio pronunciations and phonetic guidance.
+- **13 Progressive Lessons:** Structured curriculum covering greetings, everyday vocabulary, grammar fundamentals, and conversational phrases.
+- **Bilingual Somali–English Dictionary:** Searchable lexicon with verified translations, grammatical context, and categorized word lists.
+- **Automated Assessment Quizzes:** Instant-feedback quizzes at the end of modules to reinforce retention and test comprehension.
+
+### AI & NLP Data Infrastructure
+- **Clean Native Audio Corpus:** Human-verified native speaker recordings aligned directly with the 26-letter alphabet, phonetic rules, and core vocabulary for speech-to-text and text-to-speech research.
+- **Normalized Bilingual Lexicon:** Structured relational tables designed for clean export into ML-ready formats (`JSON` / `JSONL`) for vocabulary extraction, translation, and low-resource language modeling.
+- **Lightweight Architecture:** Built with vanilla HTML, CSS, JavaScript, PHP, and MySQL so developers and researchers can self-host or extend the dataset with minimal overhead.
+
+---
+
+## Tech Stack
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+- **Backend:** PHP 8.x
+- **Database:** MySQL / MariaDB
+- **Media:** Native pronunciation audio files (`.mp3` / `.wav`)
+
+---
+
+## Project Structure
+
+```text
+somalilingua/
+├── assets/
+│   ├── audio/          # Native pronunciation recordings (alphabet & vocabulary)
+│   ├── css/            # Responsive stylesheets
+│   └── js/             # Interactive audio player, search, and quiz logic
+├── config/
+│   └── db.php          # Database connection configuration
+├── database/
+│   └── schema.sql      # Normalized MySQL schema and seed data
+├── includes/           # Reusable header, footer, and navigation components
+├── lessons/            # Progressive lesson modules (1–13)
+├── dictionary.php      # Bilingual Somali–English dictionary interface
+├── quiz.php            # Automated quiz engine and scoring
+└── index.php           # Landing page and 26-letter alphabet explorer
