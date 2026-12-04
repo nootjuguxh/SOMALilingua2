@@ -1,6 +1,6 @@
 # SomaliLingua
 
-**An open-source Somali language learning platform and human-verified speech & text dataset for low-resource AI and NLP development.**
+**An open-source Somali language learning platform  & text dataset for low-resource AI and NLP development.**
 
 ---
 
